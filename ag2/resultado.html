@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang='pt-BR'><head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Trabalho 03 — AG</title>
+<script src='https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js'></script>
+<style>*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }body { font-family: Georgia, 'Times New Roman', serif;  background: #f5f5f0; color: #111; min-height: 100vh; }.page { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.5rem; }h1 { font-size: 1.6rem; font-weight: normal; letter-spacing: .5px; margin-bottom: .4rem; }.eq { font-size: 1.05rem; color: #333; margin-bottom: .2rem; }.domain { font-size: .85rem; color: #777; margin-bottom: 1.6rem; }.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.6rem; }.chip { background: #fff; border: 1px solid #ddd; border-radius: 4px;  padding: .25rem .65rem; font-family: sans-serif; font-size: .78rem; color: #555; }.chip b { color: #111; }.stats { display: flex; gap: 1px; background: #ddd;  border: 1px solid #ddd; border-radius: 6px; overflow: hidden;  margin-bottom: 1.6rem; }.stat { flex: 1; background: #fff; padding: 1rem 1.2rem; }.slab { display: block; font-family: sans-serif; font-size: .72rem;  text-transform: uppercase; letter-spacing: 1px; color: #999; margin-bottom: .3rem; }.sval { font-size: 1.55rem; font-weight: normal; }.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }@media(max-width:640px){.two-col{grid-template-columns:1fr}}.box { background: #fff; border: 1px solid #ddd; border-radius: 6px;  padding: 1.2rem; margin-bottom: 1rem; }.box h2 { font-family: sans-serif; font-size: .72rem; text-transform: uppercase;  letter-spacing: 1px; color: #999; margin-bottom: 1rem; font-weight: 600; }.hmap-wrap { position: relative; }.axis-x { font-family: sans-serif; font-size: .75rem; color: #888;  text-align: right; margin-top: .3rem; }.axis-y { font-family: sans-serif; font-size: .75rem; color: #888;  position: absolute; top: 0; left: -1.2rem; writing-mode: vertical-rl;  transform: rotate(180deg); }#hmap { width: 100%; display: block; border-radius: 3px; }#perf { max-height: 220px; }table { width: 100%; border-collapse: collapse; font-family: sans-serif; font-size: .82rem; }th { text-align: left; font-weight: 600; font-size: .72rem; text-transform: uppercase;  letter-spacing: .8px; color: #999; padding: .5rem .6rem;  border-bottom: 1px solid #eee; }td { padding: .55rem .6rem; border-bottom: 1px solid #f0f0f0; color: #333; }tr:last-child td { border-bottom: none; }.hi { font-weight: 600; color: #111; }.mono { font-family: monospace; font-size: .76rem; color: #999; letter-spacing: .5px; }.foot { font-family: sans-serif; font-size: .75rem; color: #aaa; text-align: center;  margin-top: 1rem; }</style>
+</head><body>
+<div class='page'>
+  <h1>Algoritmo Genético</h1>
+  <p class='eq'>f(x, y) = 10 + x · sin(4x) + 3 · sin(2y)</p>
+  <p class='domain'>0 ≤ x ≤ 4 &nbsp;&nbsp; 0 ≤ y ≤ 2</p>
+  <div class='chips'>
+<span class='chip'>População: <b>50</b></span>
+<span class='chip'>Gerações: <b>100</b></span>
+<span class='chip'>P cruzamento: <b>0.70</b></span>
+<span class='chip'>P mutação/bit: <b>0.01</b></span>
+<span class='chip'>Elitismo: <b>sim</b></span>
+<span class='chip'>Seleção: <b>torneio k=2</b></span>
+  </div>
+  <div class='stats'>
+<div class='stat'><span class='slab'>x*</span><span class='sval'>3.5634</span></div>
+<div class='stat'><span class='slab'>y*</span><span class='sval'>0.7810</span></div>
+<div class='stat'><span class='slab'>f(x*, y*)</span><span class='sval'>16.539175</span></div>
+  </div>
+  <div class='two-col'>
+    <div class='box'>
+      <h2>Mapa da função</h2>
+      <div class='hmap-wrap'>
+        <canvas id='hmap'></canvas>
+        <div class='axis-x'>x</div>
+        <div class='axis-y'>y</div>
+      </div>
+    </div>
+    <div class='box'>
+      <h2>Desempenho por geração</h2>
+      <canvas id='perf'></canvas>
+    </div>
+  </div>
+  <div class='box'>
+    <h2>Top 5 — última geração</h2>
+    <table><thead><tr>
+      <th>#</th><th>x</th><th>y</th><th>f(x,y)</th><th>cromossomo</th>
+    </tr></thead><tbody><tr><td>1</td><td>3.5634</td><td>0.7810</td><td class='hi'>16.539175</td><td class='mono'>111001000000 011000111111</td></tr><tr><td>2</td><td>3.5634</td><td>0.7810</td><td class='hi'>16.539175</td><td class='mono'>111001000000 011000111111</td></tr><tr><td>3</td><td>3.5634</td><td>0.7810</td><td class='hi'>16.539175</td><td class='mono'>111001000000 011000111111</td></tr><tr><td>4</td><td>3.5634</td><td>0.7810</td><td class='hi'>16.539175</td><td class='mono'>111001000000 011000111111</td></tr><tr><td>5</td><td>3.5634</td><td>0.7810</td><td class='hi'>16.539175</td><td class='mono'>111001000000 011000111111</td></tr></tbody></table>
+  </div>
+  <p class='foot'>
+    gerado em Haskell &nbsp;·&nbsp; 
+101 gerações &nbsp;·&nbsp; 
+50 indivíduos &nbsp;·&nbsp; 
+24 bits/cromossomo
+  </p>
+</div>
+<script>
+const BX=3.563370, BY=0.780952;
+const hc=document.getElementById('hmap');
+const W=hc.offsetWidth||400, H=Math.round(W/2);
+hc.width=W; hc.height=H;
+const hx=hc.getContext('2d');
+const id=hx.createImageData(W,H);
+let mn=Infinity,mx=-Infinity;
+const vals=new Float64Array(W*H);
+for(let j=0;j<H;j++){for(let i=0;i<W;i++){
+  const x=i/W*4, y=(1-j/H)*2;
+  const v=10+x*Math.sin(4*x)+3*Math.sin(2*y);
+  vals[j*W+i]=v; if(v<mn)mn=v; if(v>mx)mx=v;
+}}
+for(let k=0;k<W*H;k++){
+  const t=(vals[k]-mn)/(mx-mn);
+  const r=Math.round(t<.5?255*2*t:255);
+  const g=Math.round(t<.5?255*2*t:255*(2-2*t));
+  const b=Math.round(t<.5?255*(1-2*t):0);
+  id.data[k*4]=r; id.data[k*4+1]=g; id.data[k*4+2]=b; id.data[k*4+3]=255;
+}
+hx.putImageData(id,0,0);
+const px=BX/4*W, py=(1-BY/2)*H;
+hx.beginPath(); hx.arc(px,py,6,0,2*Math.PI);
+hx.strokeStyle='#fff'; hx.lineWidth=2; hx.stroke();
+hx.beginPath(); hx.arc(px,py,2,0,2*Math.PI);
+hx.fillStyle='#fff'; hx.fill();
+new Chart(document.getElementById('perf'),{
+  type:'line',
+  data:{
+    labels:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100],
+    datasets:[
+      {label:'Melhor',data:[15.233251,15.233251,15.886920,16.226207,16.226207,16.245142,16.249232,16.317458,16.317458,16.345224,16.428723,16.459269,16.460596,16.460596,16.494219,16.519669,16.521553,16.535133,16.538375,16.538375,16.538375,16.538474,16.539048,16.539048,16.539048,16.539048,16.539048,16.539048,16.539048,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175,16.539175],
+       borderColor:'#1a1a1a',tension:.3,pointRadius:0,borderWidth:1.5},
+      {label:'Média',data:[11.608352,12.629122,13.657939,14.601356,15.005838,15.070507,15.158968,15.921074,15.854240,16.131632,15.781068,15.999764,16.286237,15.658372,16.129075,16.066679,16.259250,16.151578,16.235248,16.161029,16.329248,16.156523,16.285552,16.477572,16.222641,16.189238,16.283345,16.399524,16.493810,16.507974,16.408893,16.046647,16.209498,16.414137,16.269876,16.234827,16.034427,16.140766,16.207114,16.193458,16.528943,16.159345,16.179377,16.098997,16.323146,16.336626,16.391780,16.130975,16.181335,16.307321,16.528089,16.222783,16.180708,16.317307,16.175084,16.356888,16.221377,16.328855,16.379328,16.439466,16.263530,16.218005,16.427883,15.990539,16.216816,16.143598,16.396765,16.214588,16.460381,16.320565,16.294638,16.437011,16.399301,16.416469,16.527949,16.235670,16.413191,16.330673,16.179515,16.371815,16.168595,16.418470,16.190910,16.296980,16.298889,16.457497,16.326829,16.222308,16.311678,16.237628,16.392794,16.376238,16.232621,16.439226,16.446336,16.111513,16.264058,16.258893,16.326219,16.425385,16.317507],
+       borderColor:'#999',borderDash:[4,3],tension:.3,pointRadius:0,borderWidth:1}
+    ]
+  },
+  options:{
+    responsive:true,
+    interaction:{mode:'index',intersect:false},
+    plugins:{legend:{labels:{color:'#333',boxWidth:12,padding:12}}},
+    scales:{
+      x:{ticks:{color:'#888',maxTicksLimit:10},grid:{color:'#eee'}},
+      y:{ticks:{color:'#888'},grid:{color:'#eee'}}
+    }
+  }
+});
+</script>
+</body></html>
